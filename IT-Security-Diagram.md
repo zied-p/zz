@@ -13,30 +13,27 @@ classDiagram
 
     class LogCollector {
         +String collectorId
-        +List~String~ supportedFormats
         +boolean isActive
-        +collectLogs(source String)
-        +parseLogs(rawLogs String)
-        +validateLogFormat(logs String)
+        +collectLogs()
+        +parseLogs()
+        +validateLogFormat()
     }
 
     class MetricsCollector {
         +String collectorId
-        +List~String~ metricTypes
         +int collectionInterval
-        +collectSystemMetrics(device Device)
-        +collectNetworkMetrics(networkDevice NetworkDevice)
-        +aggregateMetrics(timeRange TimeRange)
+        +collectSystemMetrics()
+        +collectNetworkMetrics()
+        +aggregateMetrics()
     }
 
     class ThreatDetectionEngine {
         +String engineId
-        +List~DetectionRule~ rules
         +ThreatLevel threshold
-        +analyzeLogs(logs LogEntry)
-        +analyzeMetrics(metrics Metric)
+        +analyzeLogs()
+        +analyzeMetrics()
         +detectThreats()
-        +updateRules(newRules DetectionRule)
+        +updateRules()
     }
 
     class ThreatAlert {
@@ -45,7 +42,6 @@ classDiagram
         +String description
         +ThreatLevel severity
         +Date timestamp
-        +AlertStatus status
         +escalate()
         +acknowledge()
         +resolve()
@@ -54,11 +50,10 @@ classDiagram
     class SecurityDashboard {
         +String dashboardId
         +String userId
-        +List~Widget~ widgets
         +Date lastRefresh
         +renderDashboard()
         +refreshData()
-        +exportReport(format String)
+        +exportReport()
     }
 
     class User {
@@ -66,18 +61,17 @@ classDiagram
         +String username
         +String email
         +Date lastLogin
-        +authenticate(password String)
-        +updateProfile(profile UserProfile)
+        +authenticate()
+        +updateProfile()
     }
 
     class IncidentResponse {
         +String incidentId
         +String title
-        +IncidentSeverity severity
         +Date reportedTime
         +String assignedTo
         +escalateIncident()
-        +executePlaybook(playbookId String)
+        +executePlaybook()
     }
 
     class Server {
@@ -94,25 +88,43 @@ classDiagram
         +String deviceType
         +String location
         +sendHeartbeat()
-        +executeCommand(command String)
+        +executeCommand()
     }
 
-    %% Relationships
-    SecurityMonitoringPlatform ||--o{ LogCollector
-    SecurityMonitoringPlatform ||--o{ MetricsCollector
-    SecurityMonitoringPlatform ||--o{ ThreatDetectionEngine
+    class NotificationService {
+        +String serviceId
+        +sendAlert()
+        +configureChannel()
+        +testNotification()
+    }
+
+    class RuleEngine {
+        +String ruleEngineId
+        +executeRules()
+        +addRule()
+        +removeRule()
+        +validateRule()
+    }
+
+    SecurityMonitoringPlatform --> LogCollector
+    SecurityMonitoringPlatform --> MetricsCollector
+    SecurityMonitoringPlatform --> ThreatDetectionEngine
     ThreatDetectionEngine --> ThreatAlert
+    ThreatDetectionEngine --> RuleEngine
     SecurityDashboard --> User
     ThreatAlert --> IncidentResponse
+    ThreatAlert --> NotificationService
     LogCollector --> Server
     LogCollector --> Device
     MetricsCollector --> Server
     MetricsCollector --> Device
 ```
 
-## Features of this IT Security Monitoring System:
-- **Real-time monitoring** of servers and devices
-- **Smart threat detection** with customizable rules
-- **Visual security dashboards**
-- **Automated incident response**
-- **User management and access control**
+## System Overview:
+This IT security monitoring platform provides:
+- **Real-time log collection** from servers and devices
+- **Intelligent threat detection** with customizable rules
+- **Visual security dashboards** for monitoring
+- **Automated incident response** workflows
+- **Multi-channel notifications** (email, SMS)
+- **User management** with role-based access control
